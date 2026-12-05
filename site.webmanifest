@@ -1,0 +1,16 @@
+{
+  "name": "MyDMX Live",
+  "short_name": "MyDMX Live",
+  "description": "Church lighting that follows MultiTracks Playback cues, designed by AI and played by a native Mac app.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07070f",
+  "theme_color": "#07070f",
+  "icons": [
+    {
+      "src": "media/icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

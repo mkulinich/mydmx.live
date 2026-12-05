@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found — MyDMX Live</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070f">
+<link rel="icon" href="/media/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .not-found { min-height: 100svh; display: grid; place-items: center; padding: 48px var(--gutter); text-align: center; position: relative; overflow: hidden; isolation: isolate; }
+  .not-found-card { max-width: 520px; display: grid; justify-items: center; gap: 18px; }
+  .not-found-code { font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  .not-found-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main class="not-found">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="not-found-card">
+    <a class="brand" href="/" aria-label="MyDMX Live home">
+      <img src="/media/icon.png" alt="" width="40" height="40">
+      <span>MyDMX <b>Live</b></span>
+    </a>
+    <p class="not-found-code grad" aria-hidden="true">404</p>
+    <h1>That cue <span class="serif">isn't in the show.</span></h1>
+    <p class="lead">The page you asked for doesn't exist — just like an unknown cue on Sunday, let's bring you back to a safe stage wash.</p>
+    <div class="not-found-actions">
+      <a class="btn" href="/">Back to MyDMX Live</a>
+      <a class="btn btn-ghost" href="/#access">Get early access</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

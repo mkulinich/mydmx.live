@@ -6,17 +6,107 @@
 <title>MyDMX Live: church lighting that follows the music</title>
 <meta name="description" content="MyDMX Live runs your church's lights from MultiTracks Playback cues. An AI designer builds every song's looks from your Planning Center service, and a native Mac app plays them, with movement, a 3D visualizer and a camera check.">
 <meta name="theme-color" content="#07070f">
+<link rel="canonical" href="https://mydmx.live/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyDMX Live">
 <meta property="og:title" content="MyDMX Live: church lighting that follows the music">
 <meta property="og:description" content="AI-designed looks from your Planning Center service, cued by MultiTracks Playback, played by a native Mac app.">
 <meta property="og:image" content="https://mydmx.live/media/stage-poster.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="MyDMX Live 3D stage view lighting a church sanctuary during a worship set">
 <meta property="og:url" content="https://mydmx.live/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="media/icon.png">
+<meta name="twitter:title" content="MyDMX Live: church lighting that follows the music">
+<meta name="twitter:description" content="AI-designed looks from your Planning Center service, cued by MultiTracks Playback, played by a native Mac app.">
+<meta name="twitter:image" content="https://mydmx.live/media/stage-poster.jpg">
+<link rel="icon" href="media/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="media/stage-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    window.__mydmxRevealFallback = setTimeout(function () {
+      document.documentElement.classList.remove('js');
+    }, 2500);
+  }
+</script>
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "MyDMX Live",
+      "operatingSystem": "macOS 26 or later",
+      "applicationCategory": "MultimediaApplication",
+      "url": "https://mydmx.live/",
+      "image": "https://mydmx.live/media/stage-poster.jpg",
+      "description": "MyDMX Live runs church lighting from MultiTracks Playback cues, with an AI lighting designer for Planning Center services, custom moving-head paths, a 3D stage visualizer, camera check, and Art-Net/sACN output at 40 fps.",
+      "featureList": [
+        "AI lighting designer from Planning Center services",
+        "MultiTracks Playback MIDI cue playback",
+        "Draw-your-own moving head paths with 8 built-in shapes",
+        "3D stage visualizer matched to a photo of your room",
+        "Camera check for colour and moving-head drift",
+        "2,270 searchable fixture models",
+        "Art-Net and sACN DMX output at 40 frames per second",
+        "Automatic QLC+ backup show export"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What DMX hardware works with MyDMX Live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MyDMX Live outputs standard Art-Net and sACN at 40 frames per second across your universes. It discovers Art-Net nodes automatically on the network, or you can send directly to an IP address you choose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does MultiTracks Playback trigger lighting cues?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Playback sends a single MIDI cue message when each song section starts. MyDMX Live listens for that cue number and smoothly crossfades the stage to the matching look at that look's fade speed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the band repeats a chorus or skips a section?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Receiving the same cue twice holds the current look without restarting fades or flickering, so looped choruses stay rock-solid. Unknown cues fall back to a safe stage wash, and you can lock cues at any time to take manual control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to use the AI designer or Planning Center?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can build and edit every look manually in Design mode with live preview in the 3D stage view. When you do use the AI designer with Planning Center, it saves a new session so you can review and adjust every look before Sunday."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Mac do I need to run MyDMX Live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MyDMX Live is a native Mac app built for macOS 26 or later. It includes a menu-bar control so volunteers can reach master, blackout, and cue lock even when Playback is in the foreground."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -32,16 +122,38 @@
     <a href="#ai">AI designer</a>
     <a href="#movement">Movement</a>
     <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-small" href="#access">Get early access</a>
+  <div class="nav-actions">
+    <a class="btn btn-small" href="#access">Get early access</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line class="bar-top" x1="4" y1="7" x2="20" y2="7"/>
+        <line class="bar-mid" x1="4" y1="12" x2="20" y2="12"/>
+        <line class="bar-bot" x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+  </div>
 </header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <div class="mobile-nav-backdrop" data-close-menu></div>
+  <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+    <a href="#how">How it works</a>
+    <a href="#ai">AI designer</a>
+    <a href="#movement">Movement</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn mobile-nav-cta" href="#access">Get early access</a>
+  </nav>
+</div>
 
 <main id="main">
 
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-media" aria-hidden="true">
-      <video class="hero-video" src="media/stage.mp4" poster="media/stage-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <video class="hero-video" id="hero-video" src="media/stage.mp4" poster="media/stage-poster.jpg" width="1600" height="900" muted loop playsinline preload="metadata" data-autoplay></video>
       <div class="hero-shade"></div>
       <div class="spot" id="spot"></div>
     </div>
@@ -58,6 +170,11 @@
       </div>
       <p class="hero-note reveal-up">Real footage of MyDMX Live: the 3D stage view during a worship set.</p>
     </div>
+    <button class="vid-toggle hero-vid-toggle" type="button" data-video-toggle="hero-video" aria-label="Pause background stage video" aria-pressed="false" title="Pause or play background video">
+      <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+      <span class="sr-only">Toggle background video</span>
+    </button>
     <div class="scroll-hint" aria-hidden="true"><span></span></div>
   </section>
 
@@ -68,16 +185,38 @@
         <p class="eyebrow">How it works</p>
         <h2>Playback sends a cue.<br><span class="grad">The stage answers.</span></h2>
         <ol class="steps" id="steps">
-          <li class="active"><b>A song section starts.</b> Playback sends one MIDI message: the cue number.</li>
-          <li><b>MyDMX Live fades the stage.</b> Every light crossfades to the look, at the look's own speed.</li>
-          <li><b>Moving heads sweep in time.</b> Movements run around each light's aim and ease from look to look.</li>
-          <li><b>Repeat the chorus? Nothing flickers.</b> The same cue twice holds the look, so loops are safe.</li>
+          <li class="active">
+            <button type="button" class="step-btn" data-step="0" data-time="0" aria-current="step">
+              <b>A song section starts.</b> Playback sends one MIDI message: the cue number.
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="1" data-time="10">
+              <b>MyDMX Live fades the stage.</b> Every light crossfades to the look, at the look's own speed.
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="2" data-time="20">
+              <b>Moving heads sweep in time.</b> Movements run around each light's aim and ease from look to look.
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="3" data-time="30">
+              <b>Repeat the chorus? Nothing flickers.</b> The same cue twice holds the look, so loops are safe.
+            </button>
+          </li>
         </ol>
       </div>
       <div class="device-wrap">
         <div class="device" id="device">
           <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>MyDMX Live</span></div>
-          <video src="media/app.mp4" poster="media/app-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="MyDMX Live running a worship set: the cue list, the 3D stage and the live controls"></video>
+          <div class="media-stage">
+            <video id="app-video" src="media/app.mp4" poster="media/app-poster.jpg" width="1480" height="900" muted loop playsinline preload="metadata" data-autoplay aria-label="MyDMX Live running a worship set: the cue list, the 3D stage and the live controls"></video>
+            <button class="vid-toggle" type="button" data-video-toggle="app-video" aria-label="Pause app walkthrough video" aria-pressed="false" title="Pause or play video">
+              <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+            </button>
+          </div>
         </div>
         <div class="device-glow" aria-hidden="true"></div>
       </div>
@@ -94,11 +233,11 @@
           <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#8b6cff"/><stop offset=".5" stop-color="#3fd8ff"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs>
           <path d="M0 13 H1000" stroke="url(#g)" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
         </svg>
-        <div class="node"><span class="node-dot"></span><b>Planning Center</b><small>your service order, songs and arrangements</small></div>
-        <div class="node"><span class="node-dot"></span><b>AI designer</b><small>looks and cues for every song</small></div>
-        <div class="node"><span class="node-dot"></span><b>MultiTracks Playback</b><small>sends the cues with the music</small></div>
-        <div class="node"><span class="node-dot"></span><b>MyDMX Live</b><small>fades, moves, holds, protects</small></div>
-        <div class="node"><span class="node-dot"></span><b>Art-Net · sACN</b><small>to your DMX node and fixtures</small></div>
+        <div class="node" style="--dot:#8b6cff;--dot-glow:rgba(139,108,255,.6)"><span class="node-dot"></span><b>Planning Center</b><small>your service order, songs and arrangements</small></div>
+        <div class="node" style="--dot:#6f9dff;--dot-glow:rgba(111,157,255,.6)"><span class="node-dot"></span><b>AI designer</b><small>looks and cues for every song</small></div>
+        <div class="node" style="--dot:#3fd8ff;--dot-glow:rgba(63,216,255,.6)"><span class="node-dot"></span><b>MultiTracks Playback</b><small>sends the cues with the music</small></div>
+        <div class="node" style="--dot:#b9d2a3;--dot-glow:rgba(185,210,163,.5)"><span class="node-dot"></span><b>MyDMX Live</b><small>fades, moves, holds, protects</small></div>
+        <div class="node" style="--dot:#ffb547;--dot-glow:rgba(255,181,71,.6)"><span class="node-dot"></span><b>Art-Net · sACN</b><small>to your DMX node and fixtures</small></div>
       </div>
     </div>
   </section>
@@ -120,14 +259,21 @@
       </div>
       <div class="split-media">
         <figure class="shot tilt" data-depth="0.08">
-          <img src="media/ai-designer.jpg" alt="The AI Lighting Designer in MyDMX Live: a cue plan for a December service, with each song's idea, dynamics and cue timeline" loading="lazy" width="760" height="640">
+          <button type="button" class="shot-zoom" data-lightbox-index="3" aria-label="View AI Lighting Designer screenshot full size">
+            <img src="media/ai-designer.jpg" alt="The AI Lighting Designer in MyDMX Live: a cue plan for a December service, with each song's idea, dynamics and cue timeline" loading="lazy" width="760" height="640">
+            <span class="zoom-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Inspect
+            </span>
+          </button>
         </figure>
-        <div class="timeline" aria-hidden="true">
-          <div class="tl-row"><span>Verse</span><i style="--w:18%"></i></div>
-          <div class="tl-row"><span>Pre-chorus</span><i style="--w:34%"></i></div>
-          <div class="tl-row"><span>Chorus</span><i style="--w:72%"></i></div>
-          <div class="tl-row"><span>Bridge</span><i style="--w:46%"></i></div>
-          <div class="tl-row"><span>Final chorus</span><i style="--w:96%"></i></div>
+        <div class="timeline" role="region" aria-label="Example dynamic intensity curve across song sections">
+          <div class="tl-head"><span>Example song dynamics</span><span>Intensity</span></div>
+          <div class="tl-row"><span>Verse</span><div class="tl-track"><i style="--w:18%"></i></div></div>
+          <div class="tl-row"><span>Pre-chorus</span><div class="tl-track"><i style="--w:34%"></i></div></div>
+          <div class="tl-row"><span>Chorus</span><div class="tl-track"><i style="--w:72%"></i></div></div>
+          <div class="tl-row"><span>Bridge</span><div class="tl-track"><i style="--w:46%"></i></div></div>
+          <div class="tl-row"><span>Final chorus</span><div class="tl-track"><i style="--w:96%"></i></div></div>
         </div>
       </div>
     </div>
@@ -141,7 +287,7 @@
         <h2>Draw it.<br><span class="grad">The lights follow your hand.</span></h2>
         <p class="lead">Press, drag a path on the pad, let go. The moving heads trace it live while you draw, then loop it at the speed you drew it.</p>
         <ul class="chips">
-          <li>Circle</li><li>Figure 8</li><li>Sweep</li><li>Wave</li><li>Diamond</li><li>Gentle drift</li><li>Your own</li>
+          <li>Circle</li><li>Figure 8</li><li>Sweep</li><li>Tilt</li><li>Wave</li><li>Square</li><li>Diamond</li><li>Gentle drift</li><li>Your own</li>
         </ul>
         <ul class="ticks">
           <li><b>Spread</b> turns one shape into a wave across the rig.</li>
@@ -151,7 +297,13 @@
       </div>
       <div class="split-media">
         <figure class="shot glow-violet">
-          <video src="media/movement.mp4" poster="media/movement-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="Recording a figure-8 movement for the moving heads"></video>
+          <div class="media-stage">
+            <video id="movement-video" src="media/movement.mp4" poster="media/movement-poster.jpg" width="900" height="656" muted loop playsinline preload="metadata" data-autoplay aria-label="Recording a figure-8 movement for the moving heads"></video>
+            <button class="vid-toggle" type="button" data-video-toggle="movement-video" aria-label="Pause movement pad video" aria-pressed="false" title="Pause or play video">
+              <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+            </button>
+          </div>
         </figure>
       </div>
     </div>
@@ -160,8 +312,12 @@
   <!-- 3D ROOM -->
   <section class="room" aria-labelledby="room-title">
     <div class="room-media">
-      <video src="media/room3d.mp4" poster="media/room3d-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
+      <video id="room-video" src="media/room3d.mp4" poster="media/room3d-poster.jpg" width="1600" height="900" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
     </div>
+    <button class="vid-toggle room-vid-toggle" type="button" data-video-toggle="room-video" aria-label="Pause 3D room visualizer video" aria-pressed="false" title="Pause or play video">
+      <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+    </button>
     <div class="room-copy container">
       <p class="eyebrow">3D visualizer</p>
       <h2 id="room-title">See every light<br><span class="serif">before Sunday.</span></h2>
@@ -175,12 +331,48 @@
       <p class="eyebrow center">Everything a volunteer needs</p>
       <h2 class="center">Built for Sunday morning, <span class="serif">not for a touring desk.</span></h2>
       <div class="grid">
-        <article class="card"><div class="ico">⛪</div><h3>Churches and sessions</h3><p>One library for every room you light, each with its own stage and fixtures. Christmas Eve and Christmas Morning keep their own looks.</p></article>
-        <article class="card"><div class="ico">◎</div><h3>Camera check</h3><p>Point a camera at the stage. MyDMX Live compares what it sees with the cue and can correct a weak colour or a head that has drifted.</p></article>
-        <article class="card"><div class="ico">⌕</div><h3>2,270 fixtures, searchable</h3><p>Type a model, pick a mode, choose how many. New fixtures join every look straight away.</p></article>
-        <article class="card"><div class="ico">◐</div><h3>A real Mac app</h3><p>Native, fast and calm: cue list, master, blackout, lock cues, and a menu-bar control for when Playback is in front.</p></article>
-        <article class="card"><div class="ico">⇄</div><h3>Art-Net and sACN</h3><p>Finds your DMX node by itself, or send to an address you choose. 40 frames a second, universes your way.</p></article>
-        <article class="card"><div class="ico">⟲</div><h3>Safe by design</h3><p>A repeated cue never flickers, an unknown cue falls back to a stage wash, and a QLC+ backup show is always kept up to date.</p></article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5"/><path d="M9.5 4.5h5"/><path d="M6 10l6-3 6 3v11H6V10z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M3 21h18"/></svg>
+          </div>
+          <h3>Churches and sessions</h3>
+          <p>One library for every room you light, each with its own stage and fixtures. Christmas Eve and Christmas Morning keep their own looks.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </div>
+          <h3>Camera check</h3>
+          <p>Point a camera at the stage. MyDMX Live compares what it sees with the cue and can correct a weak colour or a head that has drifted.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          </div>
+          <h3>2,270 fixtures, searchable</h3>
+          <p>Type a model, pick a mode, choose how many. New fixtures join every look straight away.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/></svg>
+          </div>
+          <h3>A real Mac app</h3>
+          <p>Native, fast and calm: cue list, master, blackout, lock cues, and a menu-bar control for when Playback is in front.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/><path d="M2 9a14.5 14.5 0 0 1 20 0"/></svg>
+          </div>
+          <h3>Art-Net and sACN</h3>
+          <p>Finds your DMX node by itself, or send to an address you choose. 40 frames a second, universes your way.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
+          </div>
+          <h3>Safe by design</h3>
+          <p>A repeated cue never flickers, an unknown cue falls back to a stage wash, and a QLC+ backup show is always kept up to date.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -188,10 +380,10 @@
   <!-- NUMBERS -->
   <section class="numbers" aria-label="MyDMX Live in numbers">
     <div class="container stats">
-      <div class="stat"><b data-count="2270">0</b><span>fixture models to choose from</span></div>
-      <div class="stat"><b data-count="40">0</b><span>DMX frames every second</span></div>
-      <div class="stat"><b data-count="8">0</b><span>movement shapes, plus your own</span></div>
-      <div class="stat"><b data-count="3" data-prefix="~" data-suffix=" min">0</b><span>for the AI to design a service</span></div>
+      <div class="stat"><b data-count="2270">2,270</b><span>fixture models to choose from</span></div>
+      <div class="stat"><b data-count="40">40</b><span>DMX frames every second</span></div>
+      <div class="stat"><b data-count="8">8</b><span>movement shapes, plus your own</span></div>
+      <div class="stat"><b data-count="3" data-prefix="~" data-suffix=" min">~3 min</b><span>for the AI to design a service</span></div>
     </div>
   </section>
 
@@ -199,15 +391,116 @@
   <section class="gallery" aria-label="Screens from MyDMX Live">
     <div class="gallery-pin">
       <div class="gallery-head container">
-        <p class="eyebrow">Inside the app</p>
-        <h2>Every screen, <span class="serif">one calm window.</span></h2>
+        <div class="gallery-head-row">
+          <div>
+            <p class="eyebrow">Inside the app</p>
+            <h2>Every screen, <span class="serif">one calm window.</span></h2>
+          </div>
+          <div class="gallery-controls" aria-label="Gallery navigation">
+            <button type="button" class="icon-btn" id="gal-prev" aria-label="Previous screen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="gal-next" aria-label="Next screen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="gallery-hint">Click any screen to inspect full size.</p>
       </div>
       <div class="gallery-track" id="track">
-        <figure><img src="media/app-poster.jpg" alt="Live mode: the cue list, the stage and the live panel" loading="lazy"><figcaption>Live: the whole service at a glance</figcaption></figure>
-        <figure><img src="media/look-editor.jpg" alt="Design mode: editing a look's colours, levels and movement" loading="lazy"><figcaption>Design: every look, previewed as you edit</figcaption></figure>
-        <figure><img src="media/movement-poster.jpg" alt="Recording a movement on the drawing pad" loading="lazy"><figcaption>Movement: draw it, save it, use it anywhere</figcaption></figure>
-        <figure><img src="media/ai-designer.jpg" alt="The AI designer's cue plan" loading="lazy"><figcaption>AI designer: a whole service in minutes</figcaption></figure>
-        <figure><img src="media/room3d-poster.jpg" alt="The 3D room view" loading="lazy"><figcaption>3D room: fly around your stage</figcaption></figure>
+        <figure>
+          <button type="button" class="gallery-frame" data-lightbox-index="0" aria-label="Inspect Live mode screenshot full size">
+            <img src="media/app-poster.jpg" alt="Live mode: the cue list, the stage and the live panel" loading="lazy" width="1480" height="900">
+            <span class="zoom-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Inspect
+            </span>
+          </button>
+          <figcaption>Live: the whole service at a glance</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="gallery-frame" data-lightbox-index="1" aria-label="Inspect Design mode screenshot full size">
+            <img src="media/look-editor.jpg" alt="Design mode: editing a look's colours, levels and movement" loading="lazy" width="1480" height="900">
+            <span class="zoom-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Inspect
+            </span>
+          </button>
+          <figcaption>Design: every look, previewed as you edit</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="gallery-frame" data-lightbox-index="2" aria-label="Inspect Movement pad screenshot full size">
+            <img src="media/movement-poster.jpg" alt="Recording a movement on the drawing pad" loading="lazy" width="900" height="656">
+            <span class="zoom-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Inspect
+            </span>
+          </button>
+          <figcaption>Movement: draw it, save it, use it anywhere</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="gallery-frame" data-lightbox-index="3" aria-label="Inspect AI designer screenshot full size">
+            <img src="media/ai-designer.jpg" alt="The AI designer's cue plan" loading="lazy" width="760" height="640">
+            <span class="zoom-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Inspect
+            </span>
+          </button>
+          <figcaption>AI designer: a whole service in minutes</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="gallery-frame" data-lightbox-index="4" aria-label="Inspect 3D room view screenshot full size">
+            <img src="media/room3d-poster.jpg" alt="The 3D room view" loading="lazy" width="1600" height="900">
+            <span class="zoom-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Inspect
+            </span>
+          </button>
+          <figcaption>3D room: fly around your stage</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPATIBILITY & FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <p class="eyebrow center">Setup &amp; common questions</p>
+      <h2 class="center">Ready for your booth, <span class="serif">right out of the box.</span></h2>
+
+      <ul class="compat-strip" aria-label="Compatibility and requirements">
+        <li><b>macOS 26+</b><span>Native Mac app</span></li>
+        <li><b>MultiTracks Playback</b><span>MIDI cue listener</span></li>
+        <li><b>Art-Net &amp; sACN</b><span>40 fps DMX output</span></li>
+        <li><b>Planning Center</b><span>Service &amp; song import</span></li>
+        <li><b>QLC+ Backup</b><span>Auto-synced show file</span></li>
+      </ul>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What DMX hardware works with MyDMX Live?</summary>
+          <p>Any standard Art-Net or sACN DMX node on your local network. MyDMX Live discovers nodes automatically, or you can point each universe to a specific IP address and stream smoothly at 40 frames per second.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does MultiTracks Playback send cues to MyDMX Live?</summary>
+          <p>Playback sends a single MIDI cue number whenever a song section begins. MyDMX Live listens for that MIDI cue, fades every fixture to the matching look at that look's own fade time, and eases moving heads smoothly into their new path.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if the worship leader loops a chorus or goes off-script?</summary>
+          <p>Loops stay completely steady: receiving the same cue twice holds the current look with zero flicker. If an unknown cue arrives, MyDMX Live falls back to a clean stage wash, and you can toggle <b>Lock cues</b> or fire any quick cue by hand at any moment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do we have to use Planning Center or the AI designer?</summary>
+          <p>Not at all. You can build looks, cues, and moving-head paths entirely by hand in Design mode with live 3D stage preview. When you do run the AI designer on a Planning Center service, it saves into a fresh session so you can review, tweak, and rehearse every cue before Sunday.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the 3D visualizer match our actual church stage?</summary>
+          <p>Upload a photo of your sanctuary and line up the room guides to your stage edges. Place your fixtures from the 2,270-model library—new fixtures join your looks straight away—and preview every colour and beam before you ever step into the booth.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What Mac is required?</summary>
+          <p>MyDMX Live is a native Mac application requiring macOS 26 or later. It includes a menu-bar control so your volunteer can reach master dimmer, blackout, and cue lock even when Playback is in the foreground.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -219,7 +512,53 @@
       <img class="cta-icon" src="media/icon.png" alt="" width="96" height="96">
       <h2>Bring your Sunday <span class="serif">to light.</span></h2>
       <p class="lead">MyDMX Live is in early access for churches using MultiTracks Playback. Tell us about your room and we'll get you set up.</p>
-      <a class="btn btn-big" href="mailto:hello@mydmx.live?subject=MyDMX%20Live%20early%20access">Get early access</a>
+
+      <form class="access-card" id="access-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Jordan Lee" required>
+          </label>
+          <label class="field">
+            <span>Church or venue</span>
+            <input type="text" name="church" autocomplete="organization" placeholder="Grace Community Church" required>
+          </label>
+          <label class="field">
+            <span>DMX node / protocol</span>
+            <select name="protocol">
+              <option value="Art-Net">Art-Net node</option>
+              <option value="sACN">sACN node</option>
+              <option value="Not sure yet">Not sure yet / planning</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Approximate rig size</span>
+            <select name="rig">
+              <option value="Under 15 fixtures">Under 15 fixtures</option>
+              <option value="15–40 fixtures" selected>15–40 fixtures</option>
+              <option value="40+ fixtures">40+ fixtures</option>
+            </select>
+          </label>
+          <label class="field field-full">
+            <span>Tell us about your room &amp; setup <small>(optional)</small></span>
+            <textarea name="notes" rows="3" placeholder="e.g. MultiTracks Playback on Mac, Planning Center Services, 4 moving heads + front/back washes…"></textarea>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-big">Send via email app</button>
+          <button type="button" class="btn btn-ghost" id="btn-gmail">Open in Gmail</button>
+          <button type="button" class="btn btn-ghost" id="btn-copy-msg">Copy message</button>
+        </div>
+        <p class="form-hint" id="form-status" aria-live="polite"></p>
+      </form>
+
+      <div class="direct-email">
+        <span>Or write directly to</span>
+        <a href="mailto:hello@mydmx.live?subject=MyDMX%20Live%20early%20access">hello@mydmx.live</a>
+        <button type="button" class="copy-chip" id="btn-copy-email" aria-label="Copy hello@mydmx.live to clipboard">Copy</button>
+      </div>
+
       <p class="fine">For Mac with macOS 26 or later. Works with Art-Net and sACN DMX nodes.</p>
     </div>
   </section>
@@ -227,13 +566,40 @@
 
 <footer class="footer">
   <div class="container foot">
-    <span class="brand small"><img src="media/icon.png" alt="" width="22" height="22"> MyDMX <b>Live</b></span>
+    <div class="foot-left">
+      <a class="brand small" href="#top"><img src="media/icon.png" alt="" width="22" height="22"> MyDMX <b>Live</b></a>
+      <a class="foot-mail" href="mailto:hello@mydmx.live">hello@mydmx.live</a>
+    </div>
     <p>© 2026 MyDMX Live. MultiTracks, Playback and Planning Center are trademarks of their owners; MyDMX Live works with them and is not affiliated with them.</p>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="main.js"></script>
+<!-- LIGHTBOX -->
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lb-shell">
+    <div class="lb-bar">
+      <span class="lb-count" id="lb-count">1 / 5</span>
+      <button type="button" class="icon-btn lb-close" id="lb-close" aria-label="Close screenshot viewer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="icon-btn lb-nav lb-prev" id="lb-prev" aria-label="Previous screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="lb-img" src="media/app-poster.jpg" alt="">
+      <button type="button" class="icon-btn lb-nav lb-next" id="lb-next" aria-label="Next screenshot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
+<script src="main.js" defer></script>
 </body>
 </html>
