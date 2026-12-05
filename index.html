@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyDMX Live: church lighting that follows the music</title>
+<meta name="description" content="MyDMX Live runs your church's lights from MultiTracks Playback cues. An AI designer builds every song's looks from your Planning Center service, and a native Mac app plays them, with movement, a 3D visualizer and a camera check.">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="MyDMX Live: church lighting that follows the music">
+<meta property="og:description" content="AI-designed looks from your Planning Center service, cued by MultiTracks Playback, played by a native Mac app.">
+<meta property="og:image" content="https://mydmx.live/media/stage-poster.jpg">
+<meta property="og:url" content="https://mydmx.live/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="MyDMX Live home">
+    <img src="media/icon.png" alt="" width="32" height="32">
+    <span>MyDMX <b>Live</b></span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#ai">AI designer</a>
+    <a href="#movement">Movement</a>
+    <a href="#features">Features</a>
+  </nav>
+  <a class="btn btn-small" href="#access">Get early access</a>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" src="media/stage.mp4" poster="media/stage-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <div class="hero-shade"></div>
+      <div class="spot" id="spot"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow reveal-up">For churches running MultiTracks Playback</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="word">Lights</span> <span class="word">that</span> <span class="word">follow</span></span>
+        <span class="line"><span class="word serif">the music.</span></span>
+      </h1>
+      <p class="hero-sub reveal-up">MyDMX Live turns every song in your service into a lighting design, then plays it, cue by cue, as Playback runs the band. Designed by AI. Played by a native Mac app.</p>
+      <div class="hero-cta reveal-up">
+        <a class="btn" href="#access">Get early access</a>
+        <a class="btn btn-ghost" href="#how">See it run <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-note reveal-up">Real footage of MyDMX Live: the 3D stage view during a worship set.</p>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- THE APP, PINNED -->
+  <section class="showcase" id="how">
+    <div class="showcase-pin">
+      <div class="showcase-copy">
+        <p class="eyebrow">How it works</p>
+        <h2>Playback sends a cue.<br><span class="grad">The stage answers.</span></h2>
+        <ol class="steps" id="steps">
+          <li class="active"><b>A song section starts.</b> Playback sends one MIDI message: the cue number.</li>
+          <li><b>MyDMX Live fades the stage.</b> Every light crossfades to the look, at the look's own speed.</li>
+          <li><b>Moving heads sweep in time.</b> Movements run around each light's aim and ease from look to look.</li>
+          <li><b>Repeat the chorus? Nothing flickers.</b> The same cue twice holds the look, so loops are safe.</li>
+        </ol>
+      </div>
+      <div class="device-wrap">
+        <div class="device" id="device">
+          <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>MyDMX Live</span></div>
+          <video src="media/app.mp4" poster="media/app-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="MyDMX Live running a worship set: the cue list, the 3D stage and the live controls"></video>
+        </div>
+        <div class="device-glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CHAIN -->
+  <section class="chain-section">
+    <div class="container">
+      <p class="eyebrow center">From the plan to the fixtures</p>
+      <h2 class="center">One chain, <span class="serif">no busywork.</span></h2>
+      <div class="chain" id="chain">
+        <svg class="chain-line" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#8b6cff"/><stop offset=".5" stop-color="#3fd8ff"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs>
+          <path d="M0 13 H1000" stroke="url(#g)" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="node"><span class="node-dot"></span><b>Planning Center</b><small>your service order, songs and arrangements</small></div>
+        <div class="node"><span class="node-dot"></span><b>AI designer</b><small>looks and cues for every song</small></div>
+        <div class="node"><span class="node-dot"></span><b>MultiTracks Playback</b><small>sends the cues with the music</small></div>
+        <div class="node"><span class="node-dot"></span><b>MyDMX Live</b><small>fades, moves, holds, protects</small></div>
+        <div class="node"><span class="node-dot"></span><b>Art-Net · sACN</b><small>to your DMX node and fixtures</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="split" id="ai">
+    <div class="container split-grid">
+      <div class="split-copy">
+        <p class="eyebrow">AI lighting designer</p>
+        <h2>Pick Sunday.<br><span class="grad">Get a light show.</span></h2>
+        <p class="lead">Choose a service from Planning Center. MyDMX Live reads every song, finds each section's exact start in Playback, and designs the lighting in about three minutes.</p>
+        <ul class="ticks">
+          <li><b>A colour world for every song,</b> chosen for its mood and different from the song before.</li>
+          <li><b>Cues that follow the dynamics:</b> a few slow changes for a reflective song, builds and hits for a big one.</li>
+          <li><b>House style for the rest:</b> walk-in, announcements, sermon and prayer looks.</li>
+          <li><b>MIDI cue files for MultiTracks,</b> one per song, placed on the song's sections.</li>
+          <li><b>You stay in charge.</b> It saves a new session; review every look and play the cues before Sunday.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <figure class="shot tilt" data-depth="0.08">
+          <img src="media/ai-designer.jpg" alt="The AI Lighting Designer in MyDMX Live: a cue plan for a December service, with each song's idea, dynamics and cue timeline" loading="lazy" width="760" height="640">
+        </figure>
+        <div class="timeline" aria-hidden="true">
+          <div class="tl-row"><span>Verse</span><i style="--w:18%"></i></div>
+          <div class="tl-row"><span>Pre-chorus</span><i style="--w:34%"></i></div>
+          <div class="tl-row"><span>Chorus</span><i style="--w:72%"></i></div>
+          <div class="tl-row"><span>Bridge</span><i style="--w:46%"></i></div>
+          <div class="tl-row"><span>Final chorus</span><i style="--w:96%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVEMENT -->
+  <section class="split reverse" id="movement">
+    <div class="container split-grid">
+      <div class="split-copy">
+        <p class="eyebrow">Movement</p>
+        <h2>Draw it.<br><span class="grad">The lights follow your hand.</span></h2>
+        <p class="lead">Press, drag a path on the pad, let go. The moving heads trace it live while you draw, then loop it at the speed you drew it.</p>
+        <ul class="chips">
+          <li>Circle</li><li>Figure 8</li><li>Sweep</li><li>Wave</li><li>Diamond</li><li>Gentle drift</li><li>Your own</li>
+        </ul>
+        <ul class="ticks">
+          <li><b>Spread</b> turns one shape into a wave across the rig.</li>
+          <li><b>Mirror halves</b> for symmetrical wings; <b>Tap</b> the beat to set the speed.</li>
+          <li><b>Copy to…</b> other lights or other looks, flipped for the other side of the stage.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <figure class="shot glow-violet">
+          <video src="media/movement.mp4" poster="media/movement-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-label="Recording a figure-8 movement for the moving heads"></video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D ROOM -->
+  <section class="room" aria-labelledby="room-title">
+    <div class="room-media">
+      <video src="media/room3d.mp4" poster="media/room3d-poster.jpg" muted loop playsinline preload="metadata" data-autoplay aria-hidden="true"></video>
+    </div>
+    <div class="room-copy container">
+      <p class="eyebrow">3D visualizer</p>
+      <h2 id="room-title">See every light<br><span class="serif">before Sunday.</span></h2>
+      <p class="lead">Match the view to a photo of your stage, place your fixtures, and design from your couch. What you see is what the room will do.</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <p class="eyebrow center">Everything a volunteer needs</p>
+      <h2 class="center">Built for Sunday morning, <span class="serif">not for a touring desk.</span></h2>
+      <div class="grid">
+        <article class="card"><div class="ico">⛪</div><h3>Churches and sessions</h3><p>One library for every room you light, each with its own stage and fixtures. Christmas Eve and Christmas Morning keep their own looks.</p></article>
+        <article class="card"><div class="ico">◎</div><h3>Camera check</h3><p>Point a camera at the stage. MyDMX Live compares what it sees with the cue and can correct a weak colour or a head that has drifted.</p></article>
+        <article class="card"><div class="ico">⌕</div><h3>2,270 fixtures, searchable</h3><p>Type a model, pick a mode, choose how many. New fixtures join every look straight away.</p></article>
+        <article class="card"><div class="ico">◐</div><h3>A real Mac app</h3><p>Native, fast and calm: cue list, master, blackout, lock cues, and a menu-bar control for when Playback is in front.</p></article>
+        <article class="card"><div class="ico">⇄</div><h3>Art-Net and sACN</h3><p>Finds your DMX node by itself, or send to an address you choose. 40 frames a second, universes your way.</p></article>
+        <article class="card"><div class="ico">⟲</div><h3>Safe by design</h3><p>A repeated cue never flickers, an unknown cue falls back to a stage wash, and a QLC+ backup show is always kept up to date.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers" aria-label="MyDMX Live in numbers">
+    <div class="container stats">
+      <div class="stat"><b data-count="2270">0</b><span>fixture models to choose from</span></div>
+      <div class="stat"><b data-count="40">0</b><span>DMX frames every second</span></div>
+      <div class="stat"><b data-count="8">0</b><span>movement shapes, plus your own</span></div>
+      <div class="stat"><b data-count="3" data-prefix="~" data-suffix=" min">0</b><span>for the AI to design a service</span></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" aria-label="Screens from MyDMX Live">
+    <div class="gallery-pin">
+      <div class="gallery-head container">
+        <p class="eyebrow">Inside the app</p>
+        <h2>Every screen, <span class="serif">one calm window.</span></h2>
+      </div>
+      <div class="gallery-track" id="track">
+        <figure><img src="media/app-poster.jpg" alt="Live mode: the cue list, the stage and the live panel" loading="lazy"><figcaption>Live: the whole service at a glance</figcaption></figure>
+        <figure><img src="media/look-editor.jpg" alt="Design mode: editing a look's colours, levels and movement" loading="lazy"><figcaption>Design: every look, previewed as you edit</figcaption></figure>
+        <figure><img src="media/movement-poster.jpg" alt="Recording a movement on the drawing pad" loading="lazy"><figcaption>Movement: draw it, save it, use it anywhere</figcaption></figure>
+        <figure><img src="media/ai-designer.jpg" alt="The AI designer's cue plan" loading="lazy"><figcaption>AI designer: a whole service in minutes</figcaption></figure>
+        <figure><img src="media/room3d-poster.jpg" alt="The 3D room view" loading="lazy"><figcaption>3D room: fly around your stage</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="access">
+    <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container cta-inner">
+      <img class="cta-icon" src="media/icon.png" alt="" width="96" height="96">
+      <h2>Bring your Sunday <span class="serif">to light.</span></h2>
+      <p class="lead">MyDMX Live is in early access for churches using MultiTracks Playback. Tell us about your room and we'll get you set up.</p>
+      <a class="btn btn-big" href="mailto:hello@mydmx.live?subject=MyDMX%20Live%20early%20access">Get early access</a>
+      <p class="fine">For Mac with macOS 26 or later. Works with Art-Net and sACN DMX nodes.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot">
+    <span class="brand small"><img src="media/icon.png" alt="" width="22" height="22"> MyDMX <b>Live</b></span>
+    <p>© 2026 MyDMX Live. MultiTracks, Playback and Planning Center are trademarks of their owners; MyDMX Live works with them and is not affiliated with them.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
