@@ -283,6 +283,23 @@
     formStatus.classList.toggle('is-error', isError);
   };
 
+  const accessFields = ['name', 'church'].map((name) => ({
+    input: form?.elements.namedItem(name),
+    error: $(`#access-${name}-error`),
+  }));
+  const setInvalid = ({ input, error }, invalid) => {
+    if (!input || !error) return;
+    if (invalid) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    error.hidden = !invalid;
+  };
+  accessFields.forEach((field) => field.input?.addEventListener('input', () => {
+    if (field.input.value.trim()) setInvalid(field, false);
+    if (accessFields.every(({ input }) => input?.value.trim()) && formStatus?.classList.contains('is-error')) {
+      setFormStatus('');
+    }
+  }));
+
   const getAccessPayload = (requireFields = true) => {
     if (!form) return null;
     const nameInput = form.elements.namedItem('name');
@@ -297,15 +314,14 @@
     const rig = rigInput?.value || '15–40 fixtures';
     const notes = notesInput?.value.trim() || '';
 
-    nameInput?.classList.remove('is-invalid');
-    churchInput?.classList.remove('is-invalid');
-
-    if (requireFields && (!name || !church)) {
-      if (!name) nameInput?.classList.add('is-invalid');
-      if (!church) churchInput?.classList.add('is-invalid');
-      setFormStatus('Please enter your name and church or venue so we know who to reply to.', true);
-      (!name ? nameInput : churchInput)?.focus();
-      return null;
+    if (requireFields) {
+      const missing = accessFields.filter(({ input }) => !input?.value.trim());
+      accessFields.forEach((field) => setInvalid(field, missing.includes(field)));
+      if (missing.length) {
+        setFormStatus('Complete the required fields to prepare your email.', true);
+        missing[0].input?.focus();
+        return null;
+      }
     }
 
     const subject = church
@@ -333,7 +349,7 @@
     if (!payload) return;
     const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
     window.location.href = mailto;
-    setFormStatus('Opening your email app… If nothing opened, click "Open in Gmail" or "Copy message".');
+    setFormStatus('Send the draft from your email app. If it did not open, use Gmail or copy the message.');
   });
 
   $('#btn-gmail')?.addEventListener('click', () => {
@@ -341,7 +357,7 @@
     if (!payload) return;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
     window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-    setFormStatus('Opened a pre-filled draft in Gmail.');
+    setFormStatus('Send the draft in Gmail. If it did not open, copy the message and paste it into an email.');
   });
 
   $('#btn-copy-msg')?.addEventListener('click', async () => {
@@ -356,6 +372,8 @@
       setFormStatus(`Copy failed — please email ${EMAIL} directly.`, true);
     }
   });
+
+  form?.querySelector('[type="submit"]')?.removeAttribute('disabled');
 
   $('#btn-copy-email')?.addEventListener('click', async () => {
     try {

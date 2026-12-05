@@ -67,7 +67,7 @@
           "name": "What DMX hardware works with MyDMX Live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MyDMX Live outputs standard Art-Net and sACN at 40 frames per second across your universes. It discovers Art-Net nodes automatically on the network, or you can send directly to an IP address you choose."
+            "text": "MyDMX Live supports Art-Net to a selected node and sACN to a selected IP address or via multicast. Select the destination, then arm DMX output in the app."
           }
         },
         {
@@ -75,7 +75,7 @@
           "name": "How does MultiTracks Playback trigger lighting cues?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Playback sends a single MIDI cue message when each song section starts. MyDMX Live listens for that cue number and smoothly crossfades the stage to the matching look at that look's fade speed."
+            "text": "Playback sends the MIDI cues configured for the song. MyDMX Live listens for that cue number and smoothly crossfades the stage to the matching look at that look's fade speed."
           }
         },
         {
@@ -99,7 +99,7 @@
           "name": "What Mac do I need to run MyDMX Live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MyDMX Live is a native Mac app built for macOS 26 or later. It includes a menu-bar control so volunteers can reach master, blackout, and cue lock even when Playback is in the foreground."
+            "text": "MyDMX Live requires macOS 26 or later and Python 3.11 or newer. It includes a menu-bar control for live operation while Playback is in the foreground."
           }
         }
       ]
@@ -163,7 +163,7 @@
         <span class="line"><span class="word">Lights</span> <span class="word">that</span> <span class="word">follow</span></span>
         <span class="line"><span class="word serif">the music.</span></span>
       </h1>
-      <p class="hero-sub reveal-up">MyDMX Live turns every song in your service into a lighting design, then plays it, cue by cue, as Playback runs the band. Designed by AI. Played by a native Mac app.</p>
+      <p class="hero-sub reveal-up">Build a lighting design from your Planning Center service. Review the cues, add them to MultiTracks Playback, and run the show from your Mac.</p>
       <div class="hero-cta reveal-up">
         <a class="btn" href="#access">Get early access</a>
         <a class="btn btn-ghost" href="#how">See it run <span aria-hidden="true">↓</span></a>
@@ -248,13 +248,13 @@
       <div class="split-copy">
         <p class="eyebrow">AI lighting designer</p>
         <h2>Pick Sunday.<br><span class="grad">Get a light show.</span></h2>
-        <p class="lead">Choose a service from Planning Center. MyDMX Live reads every song, finds each section's exact start in Playback, and designs the lighting in about three minutes.</p>
+        <p class="lead">Choose a service from Planning Center. MyDMX Live drafts the lighting and looks for matching song arrangements in Playback. Songs with estimated timing can be previewed and need a matching Playback arrangement before MIDI export.</p>
         <ul class="ticks">
           <li><b>A colour world for every song,</b> chosen for its mood and different from the song before.</li>
           <li><b>Cues that follow the dynamics:</b> a few slow changes for a reflective song, builds and hits for a big one.</li>
           <li><b>House style for the rest:</b> walk-in, announcements, sermon and prayer looks.</li>
-          <li><b>MIDI cue files for MultiTracks,</b> one per song, placed on the song's sections.</li>
-          <li><b>You stay in charge.</b> It saves a new session; review every look and play the cues before Sunday.</li>
+          <li><b>MIDI cue files for MultiTracks,</b> placed at the matched arrangement’s section starts for you to upload.</li>
+          <li><b>You stay in charge.</b> It saves a separate draft session. Review looks and cue timing without sending DMX.</li>
         </ul>
       </div>
       <div class="split-media">
@@ -321,7 +321,7 @@
     <div class="room-copy container">
       <p class="eyebrow">3D visualizer</p>
       <h2 id="room-title">See every light<br><span class="serif">before Sunday.</span></h2>
-      <p class="lead">Match the view to a photo of your stage, place your fixtures, and design from your couch. What you see is what the room will do.</p>
+      <p class="lead">Match the view to a photo of your stage, place your fixtures, and design from your couch. Verify colors, levels, and positions on the rig before the service.</p>
     </div>
   </section>
 
@@ -343,7 +343,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
           </div>
           <h3>Camera check</h3>
-          <p>Point a camera at the stage. MyDMX Live compares what it sees with the cue and can correct a weak colour or a head that has drifted.</p>
+          <p>Preview an experimental camera check for colour and aim. Correction has been tested in the simulator and still needs validation on physical fixtures.</p>
         </article>
         <article class="card">
           <div class="ico" aria-hidden="true">
@@ -364,14 +364,14 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/><path d="M2 9a14.5 14.5 0 0 1 20 0"/></svg>
           </div>
           <h3>Art-Net and sACN</h3>
-          <p>Finds your DMX node by itself, or send to an address you choose. 40 frames a second, universes your way.</p>
+          <p>Select a discovered Art-Net node or enter its address. For sACN, use a single IP address or multicast. Arm DMX when you are ready to send.</p>
         </article>
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
           </div>
           <h3>Safe by design</h3>
-          <p>A repeated cue never flickers, an unknown cue falls back to a stage wash, and a QLC+ backup show is always kept up to date.</p>
+          <p>Repeated cues hold the look. Unknown cues use the configured fallback. The QLC+ export is a manual backup and holds moving heads at their starting positions.</p>
         </article>
       </div>
     </div>
@@ -469,21 +469,21 @@
       <h2 class="center">Ready for your booth, <span class="serif">right out of the box.</span></h2>
 
       <ul class="compat-strip" aria-label="Compatibility and requirements">
-        <li><b>macOS 26+</b><span>Native Mac app</span></li>
+        <li><b>macOS 26+</b><span>Requires Python 3.11+</span></li>
         <li><b>MultiTracks Playback</b><span>MIDI cue listener</span></li>
         <li><b>Art-Net &amp; sACN</b><span>40 fps DMX output</span></li>
         <li><b>Planning Center</b><span>Service &amp; song import</span></li>
-        <li><b>QLC+ Backup</b><span>Auto-synced show file</span></li>
+        <li><b>QLC+ Backup</b><span>Manual takeover</span></li>
       </ul>
 
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>What DMX hardware works with MyDMX Live?</summary>
-          <p>Any standard Art-Net or sACN DMX node on your local network. MyDMX Live discovers nodes automatically, or you can point each universe to a specific IP address and stream smoothly at 40 frames per second.</p>
+          <p>Choose a discovered Art-Net node or enter its IP address. For sACN, choose an IP address or multicast. All universes use the same destination setting. DMX output starts when you arm it in the app.</p>
         </details>
         <details class="faq-item">
           <summary>How does MultiTracks Playback send cues to MyDMX Live?</summary>
-          <p>Playback sends a single MIDI cue number whenever a song section begins. MyDMX Live listens for that MIDI cue, fades every fixture to the matching look at that look's own fade time, and eases moving heads smoothly into their new path.</p>
+          <p>Playback sends the MIDI cues configured for the song. Upload generated MIDI files to their songs through MultiTracks.com with Cloud Pro or Live Bundle and the appropriate organization permissions, then load the cues in Playback. Rehearse the set to confirm each cue before the service.</p>
         </details>
         <details class="faq-item">
           <summary>What happens if the worship leader loops a chorus or goes off-script?</summary>
@@ -499,7 +499,7 @@
         </details>
         <details class="faq-item">
           <summary>What Mac is required?</summary>
-          <p>MyDMX Live is a native Mac application requiring macOS 26 or later. It includes a menu-bar control so your volunteer can reach master dimmer, blackout, and cue lock even when Playback is in the foreground.</p>
+          <p>MyDMX Live requires macOS 26 or later and Python 3.11 or newer. Its menu-bar control is available while Playback is in the foreground.</p>
         </details>
       </div>
     </div>
@@ -511,17 +511,19 @@
     <div class="container cta-inner">
       <img class="cta-icon" src="media/icon.png" alt="" width="96" height="96">
       <h2>Bring your Sunday <span class="serif">to light.</span></h2>
-      <p class="lead">MyDMX Live is in early access for churches using MultiTracks Playback. Tell us about your room and we'll get you set up.</p>
+      <p class="lead">MyDMX Live is in early access for churches using MultiTracks Playback. Prepare an email about your room and setup. Send the draft from your mail app to request access.</p>
 
       <form class="access-card" id="access-form" novalidate>
         <div class="form-grid">
           <label class="field">
-            <span>Your name</span>
-            <input type="text" name="name" autocomplete="name" placeholder="Jordan Lee" required>
+            <span id="access-name-label">Your name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Jordan Lee" aria-labelledby="access-name-label" aria-describedby="access-name-error" required>
+            <small class="field-error" id="access-name-error" hidden>Enter your name.</small>
           </label>
           <label class="field">
-            <span>Church or venue</span>
-            <input type="text" name="church" autocomplete="organization" placeholder="Grace Community Church" required>
+            <span id="access-church-label">Church or venue</span>
+            <input type="text" name="church" autocomplete="organization" placeholder="Grace Community Church" aria-labelledby="access-church-label" aria-describedby="access-church-error" required>
+            <small class="field-error" id="access-church-error" hidden>Enter your church or venue.</small>
           </label>
           <label class="field">
             <span>DMX node / protocol</span>
@@ -546,7 +548,7 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-big">Send via email app</button>
+          <button type="submit" class="btn btn-big" disabled>Open email draft</button>
           <button type="button" class="btn btn-ghost" id="btn-gmail">Open in Gmail</button>
           <button type="button" class="btn btn-ghost" id="btn-copy-msg">Copy message</button>
         </div>

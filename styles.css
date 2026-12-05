@@ -281,7 +281,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .field input::placeholder, .field textarea::placeholder { color: var(--dim); }
 .field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(255,255,255,.26); }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cyan); background: rgba(7, 7, 15, 0.92); }
-.field input.is-invalid { border-color: #ff6b7a; }
+.field input[aria-invalid="true"] { border-color: #ff6b7a; }
+.field .field-error { color: #ff8c98; }
 .field textarea { resize: vertical; min-height: 84px; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
 .form-hint { margin-top: 12px; min-height: 1.3em; font-size: .86rem; color: var(--cyan); }
